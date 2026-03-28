@@ -17,6 +17,7 @@ public class Notification {
     @JoinColumn(name = "userID")
     private User user;
 
+    @Column(name = "content")
     private String content;
 
     @Column(name = "timestamp")
