@@ -14,7 +14,7 @@ public class GroupEntity {
     private int groupId;
 
     @NotNull
-    @Column(name = "groupName", nullable = false, length = 255)
+    @Column(name = "groupName", nullable = false)
     private String groupName;
 
     @Column(name = "adminID", nullable = false)
