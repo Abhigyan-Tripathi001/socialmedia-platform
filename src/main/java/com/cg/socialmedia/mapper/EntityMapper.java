@@ -4,6 +4,9 @@ import com.cg.socialmedia.dto.NotificationDTO;
 import com.cg.socialmedia.entity.Notification;
 import com.cg.socialmedia.dto.MessageDTO;
 import com.cg.socialmedia.entity.Message;
+import com.cg.socialmedia.DTO.FriendDTO;
+import com.cg.socialmedia.entity.Friend;
+
 public class EntityMapper {
 
     public static NotificationDTO toNotificationDTO(Notification n) {
@@ -19,6 +22,15 @@ public class EntityMapper {
     // MESSAGE
     public static MessageDTO toMessageDTO(Message m) {
         return new MessageDTO(m.getMessageId(), m.getSenderId(), m.getReceiverId(), m.getMessageText(), m.getTimestamp());
+    }
+
+    public static FriendDTO toFriendDTO(Friend friend, int userId) {
+        if (friend == null) return null;
+        if (friend.getUser1().getUserId() == userId) {
+            return new FriendDTO(friend.getUser2().getUserId(), friend.getUser2().getUsername(), friend.getStatus());
+        } else {
+            return new FriendDTO(friend.getUser1().getUserId(), friend.getUser1().getUsername(), friend.getStatus());
+        }
     }
 }
 
