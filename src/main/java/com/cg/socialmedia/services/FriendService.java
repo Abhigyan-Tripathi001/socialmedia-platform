@@ -1,6 +1,6 @@
 package com.cg.socialmedia.services;
 
-import com.cg.socialmedia.DTO.FriendDTO;
+import com.cg.socialmedia.dto.FriendDTO;
 import java.util.List;
 
 public interface FriendService {

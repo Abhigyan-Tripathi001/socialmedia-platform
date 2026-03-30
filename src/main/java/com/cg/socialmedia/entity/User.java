@@ -12,11 +12,16 @@ public class User {
     @Column(name = "userID")
     private int userId;
 
-    private String username;
-    private String email;
-    private String password;
+	@Column(name = "username")
+	private String username;
 
-    @Lob
+	@Column(name = "email")
+	private String email;
+
+	@Column(name = "password")
+	private String password;
+
+	@Column(name = "profile_picture")
     private byte[] profilePicture;
     
     //  Relationships

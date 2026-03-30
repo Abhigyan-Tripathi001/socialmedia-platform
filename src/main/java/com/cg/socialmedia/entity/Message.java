@@ -17,7 +17,10 @@ public class Message {
     @Column(name = "receiverID")
     private int receiverId;
 
+    @Column(name="message_text")
     private String messageText;
+
+    @Column(name="timestamp")
     private LocalDateTime timestamp;
 
     // Constructors, Getters, Setters

@@ -1,13 +1,30 @@
 package com.cg.socialmedia.mapper;
 
+import com.cg.socialmedia.dto.GroupDTO;
 import com.cg.socialmedia.dto.NotificationDTO;
+import com.cg.socialmedia.dto.PostDTO;
+import com.cg.socialmedia.entity.GroupEntity;
 import com.cg.socialmedia.entity.Notification;
+import com.cg.socialmedia.entity.Post;
 import com.cg.socialmedia.dto.MessageDTO;
 import com.cg.socialmedia.entity.Message;
-import com.cg.socialmedia.DTO.FriendDTO;
+import com.cg.socialmedia.dto.FriendDTO;
 import com.cg.socialmedia.entity.Friend;
 
 public class EntityMapper {
+	
+	public static PostDTO toPostDTO(Post post) {
+	    if (post == null) return null;
+
+	    return new PostDTO(
+	            post.getPostId(),
+	            post.getContent(),
+	            post.getTimestamp(),
+	            post.getUser().getUserId(),
+	            post.getUser().getUsername(),
+	            post.getUser().getEmail()
+	    );
+	}
 
     public static NotificationDTO toNotificationDTO(Notification n) {
         if(n==null) return null;
@@ -31,6 +48,16 @@ public class EntityMapper {
         } else {
             return new FriendDTO(friend.getUser1().getUserId(), friend.getUser1().getUsername(), friend.getStatus());
         }
+    }
+
+    public static GroupDTO toGroupDTO(GroupEntity g) {
+        if (g == null) return null;
+        return new GroupDTO(g.getGroupId(),
+                g.getGroupName(),
+                g.getAdminId(),
+                g.getAdmin() != null ? g.getAdmin().getUsername() : null,
+                g.getAdmin() != null ? g.getAdmin().getEmail() : null
+        );
     }
 }
 

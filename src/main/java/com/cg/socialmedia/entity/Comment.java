@@ -1,6 +1,7 @@
 package com.cg.socialmedia.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.LocalDateTime;
 
@@ -21,6 +22,7 @@ public class Comment {
     @JoinColumn(name = "userID")
     private User user;
 
+    @Column(name="comment_text")
     private String commentText;
 
     @Column(name = "timestamp")

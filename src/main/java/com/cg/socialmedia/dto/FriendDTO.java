@@ -1,4 +1,4 @@
-package com.cg.socialmedia.DTO;
+package com.cg.socialmedia.dto;
 
 public class FriendDTO {
     private int userId;
