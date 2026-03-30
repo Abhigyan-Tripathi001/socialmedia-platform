@@ -1,6 +1,6 @@
 package com.cg.socialmedia.services.impl;
 
-import com.cg.socialmedia.DTO.FriendDTO;
+import com.cg.socialmedia.dto.FriendDTO;
 import com.cg.socialmedia.entity.Friend;
 import com.cg.socialmedia.mapper.EntityMapper;
 import com.cg.socialmedia.repository.FriendRepository;
