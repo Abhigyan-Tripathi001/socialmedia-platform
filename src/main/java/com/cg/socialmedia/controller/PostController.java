@@ -20,4 +20,9 @@ public class PostController {
     public ResponseEntity<List<PostDTO>> getAllPosts() {
         return ResponseEntity.ok(postService.getAllPosts());
     }
+    
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<PostDTO>> getPostsByUserId(@PathVariable int userId) {
+        return ResponseEntity.ok(postService.getPostsByUserId(userId));
+    }
 }
