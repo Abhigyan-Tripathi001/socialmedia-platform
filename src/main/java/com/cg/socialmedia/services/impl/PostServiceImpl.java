@@ -24,4 +24,12 @@ public class PostServiceImpl implements PostService {
                 .map(EntityMapper::toPostDTO)
                 .collect(Collectors.toList());
     }
+    
+    @Override
+    public List<PostDTO> getPostsByUserId(int userId) {
+        return postRepository.findByUserUserId(userId)
+                .stream()
+                .map(EntityMapper::toPostDTO)
+                .collect(Collectors.toList());
+    }
 }
