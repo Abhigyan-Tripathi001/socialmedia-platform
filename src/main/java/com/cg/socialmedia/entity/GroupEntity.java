@@ -3,7 +3,6 @@ package com.cg.socialmedia.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "group_data")
@@ -34,7 +33,6 @@ public class GroupEntity {
     }
 
 
-
     public int getGroupId() {
         return groupId;
     }
@@ -59,9 +57,9 @@ public class GroupEntity {
         this.adminId = adminId;
     }
 
-
     public User getAdmin() {
         return admin;
     }
+
 }
 

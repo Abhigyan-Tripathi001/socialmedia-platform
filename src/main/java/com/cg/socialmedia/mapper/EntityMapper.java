@@ -1,6 +1,8 @@
 package com.cg.socialmedia.mapper;
 
+import com.cg.socialmedia.dto.GroupDTO;
 import com.cg.socialmedia.dto.NotificationDTO;
+import com.cg.socialmedia.entity.GroupEntity;
 import com.cg.socialmedia.entity.Notification;
 import com.cg.socialmedia.dto.MessageDTO;
 import com.cg.socialmedia.entity.Message;
@@ -31,6 +33,16 @@ public class EntityMapper {
         } else {
             return new FriendDTO(friend.getUser1().getUserId(), friend.getUser1().getUsername(), friend.getStatus());
         }
+    }
+
+    public static GroupDTO toGroupDTO(GroupEntity g) {
+        if (g == null) return null;
+        return new GroupDTO(g.getGroupId(),
+                g.getGroupName(),
+                g.getAdminId(),
+                g.getAdmin() != null ? g.getAdmin().getUsername() : null,
+                g.getAdmin() != null ? g.getAdmin().getEmail() : null
+        );
     }
 }
 
