@@ -28,6 +28,8 @@ public class Post {
     @OneToMany(mappedBy = "post")
     private List<Comment> comments;
 
+    @OneToMany(mappedBy = "post")
+    private List<Like> likes;
     public Post() {
     }
 
@@ -76,5 +78,12 @@ public class Post {
 
     public void setComments(List<Comment> comments) {
         this.comments = comments;
+    }
+
+    public List<Like> getLikes() {
+        return likes;
+    }
+    public void setLikes(List<Like> likes) {
+        this.likes = likes;
     }
 }
