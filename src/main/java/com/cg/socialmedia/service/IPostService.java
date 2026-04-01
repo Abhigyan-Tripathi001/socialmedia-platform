@@ -11,9 +11,5 @@ public interface IPostService {
     //  /users/{userId}/posts/{postId}
     PostDTO getUserPostById(Integer userId, Integer postId);
 
-    //  /feed
-    List<PostDTO> getFeed();
-
-    //  /trending
-    List<PostDTO> getTrendingPosts();
+    
 }
