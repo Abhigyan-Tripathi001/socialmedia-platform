@@ -1,10 +1,9 @@
-package com.cg.socialmedia.services.impl;
+package com.cg.socialmedia.service.impl;
 
 import com.cg.socialmedia.dto.FriendDTO;
-import com.cg.socialmedia.entity.Friend;
 import com.cg.socialmedia.mapper.EntityMapper;
 import com.cg.socialmedia.repository.FriendRepository;
-import com.cg.socialmedia.services.FriendService;
+import com.cg.socialmedia.service.FriendService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

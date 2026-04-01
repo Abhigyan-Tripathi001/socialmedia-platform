@@ -1,7 +1,7 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.FriendDTO;
-import com.cg.socialmedia.services.FriendService;
+import com.cg.socialmedia.service.FriendService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,7 +1,7 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.GroupDTO;
-import com.cg.socialmedia.services.GroupService;
+import com.cg.socialmedia.service.GroupService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

@@ -1,7 +1,7 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.NotificationDTO;
-import com.cg.socialmedia.services.NotificationService;
+import com.cg.socialmedia.service.NotificationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

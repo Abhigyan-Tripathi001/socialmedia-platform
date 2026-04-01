@@ -1,11 +1,9 @@
-package com.cg.socialmedia.services;
+package com.cg.socialmedia.service;
 
 import com.cg.socialmedia.dto.FeedDTO;
 import com.cg.socialmedia.entity.Post;
-import com.cg.socialmedia.entity.User;
 import com.cg.socialmedia.mapper.EntityMapper;
 import com.cg.socialmedia.repository.PostRepository;
-import com.cg.socialmedia.repository.UserRepository;
 import com.cg.socialmedia.repository.FriendRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

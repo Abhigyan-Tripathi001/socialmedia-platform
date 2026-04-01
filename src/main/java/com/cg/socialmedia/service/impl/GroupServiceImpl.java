@@ -1,11 +1,11 @@
-package com.cg.socialmedia.services.impl;
+package com.cg.socialmedia.service.impl;
 
 import com.cg.socialmedia.dto.GroupDTO;
 import com.cg.socialmedia.entity.GroupEntity;
 import com.cg.socialmedia.mapper.EntityMapper;
 import com.cg.socialmedia.repository.GroupRepository;
 import com.cg.socialmedia.repository.UserRepository;
-import com.cg.socialmedia.services.GroupService;
+import com.cg.socialmedia.service.GroupService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

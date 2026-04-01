@@ -1,10 +1,9 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.FeedDTO;
-import com.cg.socialmedia.services.FeedService;
+import com.cg.socialmedia.service.FeedService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;

@@ -1,4 +1,4 @@
-package com.cg.socialmedia.services;
+package com.cg.socialmedia.service;
 
 import com.cg.socialmedia.dto.FriendDTO;
 import java.util.List;

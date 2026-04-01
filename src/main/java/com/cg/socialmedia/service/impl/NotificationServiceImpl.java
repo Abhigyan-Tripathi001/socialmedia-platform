@@ -1,11 +1,11 @@
-package com.cg.socialmedia.services.impl;
+package com.cg.socialmedia.service.impl;
 
 
 import com.cg.socialmedia.dto.NotificationDTO;
 import com.cg.socialmedia.entity.Notification;
 import com.cg.socialmedia.mapper.EntityMapper;
 import com.cg.socialmedia.repository.NotificationRepository;
-import com.cg.socialmedia.services.NotificationService;
+import com.cg.socialmedia.service.NotificationService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
