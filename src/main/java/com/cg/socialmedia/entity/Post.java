@@ -1,5 +1,6 @@
 package com.cg.socialmedia.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -10,80 +11,88 @@ import java.util.List;
 public class Post {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "postID")
-    private int postId;
+    private Integer postID;
 
-
-    @ManyToOne
-    @JoinColumn(name = "userID")
-    private User user;
-
-    @Column(name="content")
     private String content;
 
-    @Column(name = "timestamp")
     private LocalDateTime timestamp;
 
-    @OneToMany(mappedBy = "post")
+    
+    @ManyToOne
+    @JoinColumn(name = "userID")   // matches DB column
+    private User user;
+
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<Comment> comments;
 
-    @OneToMany(mappedBy = "post")
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<Like> likes;
+    
     public Post() {
-    }
+		// TODO Auto-generated constructor stub
+	}
 
-    public Post(int postId, User user, String content, LocalDateTime timestamp) {
-        this.postId = postId;
-        this.user = user;
-        this.content = content;
-        this.timestamp = timestamp;
-    }
+	public Post(Integer postID, String content, LocalDateTime timestamp, User user, List<Comment> comments,
+			List<Like> likes) {
+		super();
+		this.postID = postID;
+		this.content = content;
+		this.timestamp = timestamp;
+		this.user = user;
+		this.comments = comments;
+		this.likes = likes;
+	}
 
-    public int getPostId() {
-        return postId;
-    }
+	public Integer getPostID() {
+		return postID;
+	}
 
-    public void setPostId(int postId) {
-        this.postId = postId;
-    }
+	public void setPostID(Integer postID) {
+		this.postID = postID;
+	}
 
-    public User getUser() {
-        return user;
-    }
+	public String getContent() {
+		return content;
+	}
 
-    public void setUser(User user) {
-        this.user = user;
-    }
+	public void setContent(String content) {
+		this.content = content;
+	}
 
-    public String getContent() {
-        return content;
-    }
+	public LocalDateTime getTimestamp() {
+		return timestamp;
+	}
 
-    public void setContent(String content) {
-        this.content = content;
-    }
+	public void setTimestamp(LocalDateTime timestamp) {
+		this.timestamp = timestamp;
+	}
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
+	public User getUser() {
+		return user;
+	}
 
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
+	public void setUser(User user) {
+		this.user = user;
+	}
 
-    public List<Comment> getComments() {
-        return comments;
-    }
+	public List<Comment> getComments() {
+		return comments;
+	}
 
-    public void setComments(List<Comment> comments) {
-        this.comments = comments;
-    }
+	public void setComments(List<Comment> comments) {
+		this.comments = comments;
+	}
 
-    public List<Like> getLikes() {
-        return likes;
-    }
-    public void setLikes(List<Like> likes) {
-        this.likes = likes;
-    }
+	public List<Like> getLikes() {
+		return likes;
+	}
+
+	public void setLikes(List<Like> likes) {
+		this.likes = likes;
+	}
+    
+    
 }

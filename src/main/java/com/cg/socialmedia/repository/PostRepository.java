@@ -1,16 +1,20 @@
 package com.cg.socialmedia.repository;
 
 import com.cg.socialmedia.entity.Post;
+import org.springframework.data.jpa.repository.*;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
-
 @Repository
 public interface PostRepository extends JpaRepository<Post, Integer> {
-	
-	List<Post> findByUserUserId(int userId);
-    List<Post> findByUserUserIdInOrderByTimestampDesc(List<Integer> userIds);
+
+    //  /users/{userId}/posts
+    List<Post> findByUser_UserID(Integer userId);
+
+    // /users/{userId}/posts/{postId}
+    Post findByPostIDAndUser_UserID(Integer postId, Integer userId);
+
+    
 }

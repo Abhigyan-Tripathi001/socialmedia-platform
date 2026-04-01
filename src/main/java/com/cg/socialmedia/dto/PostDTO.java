@@ -4,45 +4,86 @@ import java.time.LocalDateTime;
 
 public class PostDTO {
 
-    private int postId;
+    private Integer postID;
     private String content;
     private LocalDateTime timestamp;
 
-    private int userId;
+    private Integer userID;
     private String username;
-    private String email;
 
-    public PostDTO(int postId, String content, LocalDateTime timestamp,
-                   int userId, String username, String email) {
-        this.postId = postId;
+    
+    private Integer likeCount;
+    private Integer commentCount;
+
+    public PostDTO(Integer postID, String content, LocalDateTime timestamp,
+                   Integer userID, String username,
+                   Integer likeCount, Integer commentCount) {
+        this.postID = postID;
         this.content = content;
         this.timestamp = timestamp;
-        this.userId = userId;
+        this.userID = userID;
         this.username = username;
-        this.email = email;
+        this.likeCount = likeCount;
+        this.commentCount = commentCount;
     }
 
-    public int getPostId() {
-        return postId;
-    }
+	public Integer getPostID() {
+		return postID;
+	}
 
-    public String getContent() {
-        return content;
-    }
+	public void setPostID(Integer postID) {
+		this.postID = postID;
+	}
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
+	public String getContent() {
+		return content;
+	}
 
-    public int getUserId() {
-        return userId;
-    }
+	public void setContent(String content) {
+		this.content = content;
+	}
 
-    public String getUsername() {
-        return username;
-    }
+	public LocalDateTime getTimestamp() {
+		return timestamp;
+	}
 
-    public String getEmail() {
-        return email;
-    }
+	public void setTimestamp(LocalDateTime timestamp) {
+		this.timestamp = timestamp;
+	}
+
+	public Integer getUserID() {
+		return userID;
+	}
+
+	public void setUserID(Integer userID) {
+		this.userID = userID;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public Integer getLikeCount() {
+		return likeCount;
+	}
+
+	public void setLikeCount(Integer likeCount) {
+		this.likeCount = likeCount;
+	}
+
+	public Integer getCommentCount() {
+		return commentCount;
+	}
+
+	public void setCommentCount(Integer commentCount) {
+		this.commentCount = commentCount;
+	}
+    
+    
+
+    
 }
