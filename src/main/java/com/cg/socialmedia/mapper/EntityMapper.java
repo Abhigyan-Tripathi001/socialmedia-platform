@@ -1,13 +1,7 @@
 package com.cg.socialmedia.mapper;
 
-import com.cg.socialmedia.dto.CommentDTO;
-import com.cg.socialmedia.dto.LikeDTO;
-import com.cg.socialmedia.dto.PostDTO;
-import com.cg.socialmedia.dto.UserDTO;
-import com.cg.socialmedia.entity.Comment;
-import com.cg.socialmedia.entity.Like;
-import com.cg.socialmedia.entity.Post;
-import com.cg.socialmedia.entity.User;
+import com.cg.socialmedia.dto.*;
+import com.cg.socialmedia.entity.*;
 
 public class EntityMapper {
 	
@@ -49,6 +43,17 @@ public class EntityMapper {
                 l.getUser().getUsername(),
                 l.getPost().getPostID(),
                 l.getUser().getEmail() // extra field
+        );
+    }
+
+    public static GroupDTO toGroupDTO(Group g) {
+        return new GroupDTO(
+                g.getGroupID(),
+                g.getGroupName(),
+                g.getAdmin().getUserID(),
+                g.getAdmin().getUsername(),
+                0,              // memberCount (not in DB)
+                "N/A"           // groupDescription (not in DB)
         );
     }
 }
