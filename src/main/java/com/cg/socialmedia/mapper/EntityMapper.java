@@ -63,7 +63,7 @@ public class EntityMapper {
                 n.getTimestamp(),
                 n.getUser().getUserID(),
                 n.getUser().getUsername(),
-                false // isRead (default)
+                false
         );
     }
 
@@ -75,7 +75,19 @@ public class EntityMapper {
                 f.getUser1().getUsername(),
                 f.getUser2().getUserID(),
                 f.getUser2().getUsername(),
-                "N/A" // since (not in DB)
+                "N/A"
+        );
+    }
+    public static MessageDTO toMessageDTO(Message m) {
+        return new MessageDTO(
+                m.getMessageID(),
+                m.getMessageText(),
+                m.getTimestamp(),
+                m.getSender().getUserID(),
+                m.getSender().getUsername(),
+                m.getReceiver().getUserID(),
+                m.getReceiver().getUsername(),
+                false
         );
     }
 }

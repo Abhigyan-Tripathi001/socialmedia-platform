@@ -2,27 +2,33 @@ package com.cg.socialmedia.service.impl;
 
 import com.cg.socialmedia.dto.MessageDTO;
 import com.cg.socialmedia.entity.Message;
+import com.cg.socialmedia.exception.MessageNotFoundException;
 import com.cg.socialmedia.mapper.EntityMapper;
 import com.cg.socialmedia.repository.MessageRepository;
-import com.cg.socialmedia.service.MessageService;
+import com.cg.socialmedia.service.IMessageService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
 @Service
-public class MessageServiceImpl implements MessageService {
+public class MessageServiceImpl implements IMessageService {
 
-    private final MessageRepository repo;
+    private final MessageRepository messageRepository;
 
-    public MessageServiceImpl(MessageRepository repo) {
-        this.repo = repo;
+    public MessageServiceImpl(MessageRepository messageRepository) {
+        this.messageRepository = messageRepository;
     }
 
+    //  /users/{userId}/messages
     @Override
-    public List<MessageDTO> getMessagesBySender(int senderId) {
-        List<Message> messages = repo.findBySenderId(senderId);
+    public List<MessageDTO> getUserMessages(Integer userId) {
+
+        List<Message> messages =
+                messageRepository.findBySender_UserIDOrReceiver_UserID(userId, userId);
 
         if (messages.isEmpty()) {
-            throw new RuntimeException("No messages found");
+            throw new MessageNotFoundException(
+                    "No messages found for user id: " + userId);
         }
 
         return messages.stream()

@@ -110,4 +110,21 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
+
+    // MESSAGE
+    @ExceptionHandler(MessageNotFoundException.class)
+    public ResponseEntity<ErrorDTO> handleMessageNotFound(
+            MessageNotFoundException ex,
+            HttpServletRequest request) {
+
+        ErrorDTO error = new ErrorDTO(
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                "MESSAGE_NOT_FOUND",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
 }
