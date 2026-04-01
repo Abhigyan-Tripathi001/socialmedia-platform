@@ -1,7 +1,7 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.FeedDTO;
-import com.cg.socialmedia.service.FeedService;
+import com.cg.socialmedia.service.IFeedService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +15,7 @@ import java.util.List;
 public class FeedController {
 
     @Autowired
-    private FeedService feedService;
+    private IFeedService feedService;
 
     @GetMapping("/{userId}/feed")
     public ResponseEntity<List<FeedDTO>> getFeed(@PathVariable int userId) {

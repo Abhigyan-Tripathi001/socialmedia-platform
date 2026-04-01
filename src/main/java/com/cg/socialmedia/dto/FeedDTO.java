@@ -6,11 +6,12 @@ public class FeedDTO {
         private String username;
         private String contentPreview;
         private LocalDateTime timestamp;
-
-    public FeedDTO(String username, String contentPreview, LocalDateTime timestamp) {
+        private int postID;
+    public FeedDTO(String username, String contentPreview, LocalDateTime timestamp, int postID) {
         this.username = username;
         this.contentPreview = contentPreview;
         this.timestamp = timestamp;
+        this.postID = postID;
     }
 
         // getters & setters
@@ -37,5 +38,7 @@ public class FeedDTO {
         public void setTimestamp(LocalDateTime timestamp) {
             this.timestamp = timestamp;
         }
-    }
+
+        public int getPostID() {return postID;}
+}
 

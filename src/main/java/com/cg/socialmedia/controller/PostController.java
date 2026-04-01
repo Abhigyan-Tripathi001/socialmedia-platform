@@ -2,6 +2,7 @@ package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.PostDTO;
 import com.cg.socialmedia.service.IPostService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

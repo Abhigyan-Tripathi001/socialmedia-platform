@@ -4,7 +4,7 @@ import com.cg.socialmedia.dto.FeedDTO;
 
 import java.util.List;
 
-public interface FeedService {
+public interface IFeedService {
 
     List<FeedDTO> getFeedByUserId(int userId);
 }
