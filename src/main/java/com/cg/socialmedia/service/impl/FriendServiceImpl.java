@@ -1,26 +1,38 @@
 package com.cg.socialmedia.service.impl;
 
 import com.cg.socialmedia.dto.FriendDTO;
+import com.cg.socialmedia.entity.Friend;
+import com.cg.socialmedia.exception.FriendNotFoundException;
 import com.cg.socialmedia.mapper.EntityMapper;
 import com.cg.socialmedia.repository.FriendRepository;
-import com.cg.socialmedia.service.FriendService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.cg.socialmedia.service.IFriendService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
-public class FriendServiceImpl implements FriendService {
+public class FriendServiceImpl implements IFriendService {
 
-    @Autowired
-    private FriendRepository friendRepository;
+    private final FriendRepository friendRepository;
 
+    public FriendServiceImpl(FriendRepository friendRepository) {
+        this.friendRepository = friendRepository;
+    }
+
+    // /users/{userId}/friends
     @Override
-    public List<FriendDTO> getFriendsByUserId(int userId) {
-        return friendRepository.findAll().stream()
-                .filter(friend -> friend.getUser1().getUserId() == userId || friend.getUser2().getUserId() == userId)
-                .map(friend -> EntityMapper.toFriendDTO(friend, userId))
-                .collect(Collectors.toList());
+    public List<FriendDTO> getUserFriends(Integer userId) {
+
+        List<Friend> friends =
+                friendRepository.findByUser1_UserIDOrUser2_UserID(userId, userId);
+
+        if (friends.isEmpty()) {
+            throw new FriendNotFoundException(
+                    "No friends found for user id: " + userId);
+        }
+
+        return friends.stream()
+                .map(EntityMapper::toFriendDTO)
+                .toList();
     }
 }

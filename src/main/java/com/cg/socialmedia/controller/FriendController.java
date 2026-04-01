@@ -1,24 +1,29 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.FriendDTO;
-import com.cg.socialmedia.service.FriendService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import com.cg.socialmedia.service.IFriendService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/friends")
+@RequestMapping("/api")
 public class FriendController {
 
-    @Autowired
-    private FriendService friendService;
+    private final IFriendService service;
 
-    @GetMapping("/user/{userId}")
-    public ResponseEntity<List<FriendDTO>> getFriendsByUserId(@PathVariable("userId") int userId) {
-        List<FriendDTO> friends = friendService.getFriendsByUserId(userId);
-        return new ResponseEntity<>(friends, HttpStatus.OK);
+    public FriendController(IFriendService service) {
+        this.service = service;
+    }
+
+    // /users/{userId}/friends
+    @GetMapping("/users/{userId}/friends")
+    public ResponseEntity<List<FriendDTO>> getFriends(
+            @PathVariable Integer userId) {
+
+        return ResponseEntity.ok(
+                service.getUserFriends(userId)
+        );
     }
 }

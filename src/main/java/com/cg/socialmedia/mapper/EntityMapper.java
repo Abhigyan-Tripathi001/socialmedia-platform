@@ -66,6 +66,18 @@ public class EntityMapper {
                 false // isRead (default)
         );
     }
+
+    public static FriendDTO toFriendDTO(Friend f) {
+        return new FriendDTO(
+                f.getFriendshipID(),
+                f.getStatus(),
+                f.getUser1().getUserID(),
+                f.getUser1().getUsername(),
+                f.getUser2().getUserID(),
+                f.getUser2().getUsername(),
+                "N/A" // since (not in DB)
+        );
+    }
 }
 
 
