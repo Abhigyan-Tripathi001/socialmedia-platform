@@ -56,6 +56,16 @@ public class EntityMapper {
                 "N/A"           // groupDescription (not in DB)
         );
     }
+    public static NotificationDTO toNotificationDTO(Notification n) {
+        return new NotificationDTO(
+                n.getNotificationID(),
+                n.getContent(),
+                n.getTimestamp(),
+                n.getUser().getUserID(),
+                n.getUser().getUsername(),
+                false // isRead (default)
+        );
+    }
 }
 
 
