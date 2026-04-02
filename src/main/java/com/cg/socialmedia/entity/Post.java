@@ -10,33 +10,33 @@ import java.util.List;
 @Table(name = "posts")
 public class Post {
 
-    @Id
-    @Column(name = "postID")
-    private Integer postID;
+	@Id
+	@Column(name = "postID")
+	private Integer postID;
 
-    private String content;
+	private String content;
 
-    private LocalDateTime timestamp;
+	private LocalDateTime timestamp;
 
-    
-    @ManyToOne
-    @JoinColumn(name = "userID")   // matches DB column
-    private User user;
 
-    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
-    @JsonIgnore
-    private List<Comment> comments;
+	@ManyToOne
+	@JoinColumn(name = "userID")   // matches DB column
+	private User user;
 
-    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
-    @JsonIgnore
-    private List<Like> likes;
-    
-    public Post() {
+	@OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
+	@JsonIgnore
+	private List<Comment> comments;
+
+	@OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
+	@JsonIgnore
+	private List<Like> likes;
+
+	public Post() {
 		// TODO Auto-generated constructor stub
 	}
 
 	public Post(Integer postID, String content, LocalDateTime timestamp, User user, List<Comment> comments,
-			List<Like> likes) {
+				List<Like> likes) {
 		super();
 		this.postID = postID;
 		this.content = content;
@@ -93,6 +93,6 @@ public class Post {
 	public void setLikes(List<Like> likes) {
 		this.likes = likes;
 	}
-    
-    
+
+
 }

@@ -112,6 +112,18 @@ public class EntityMapper {
                 post.getPostID()
         );
     }
+    public static TrendingDTO toTrendingDTO(Post p) {
+        return new TrendingDTO(
+                p.getPostID(),
+                p.getContent(),
+                p.getTimestamp(),
+                p.getUser().getUserID(),
+                p.getUser().getUsername(),
+                p.getUser().getEmail(),
+                p.getLikes() != null ? p.getLikes().size() : 0,
+                p.getComments() != null ? p.getComments().size() : 0
+        );
+    }
 
 
 }
