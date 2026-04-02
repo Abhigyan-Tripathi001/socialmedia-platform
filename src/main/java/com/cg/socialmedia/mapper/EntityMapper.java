@@ -109,7 +109,9 @@ public class EntityMapper {
                 post.getUser().getUsername(),
                 preview,
                 post.getTimestamp(),
-                post.getPostID()
+                post.getPostID(),
+                post.getUser().getUserID()
+
         );
     }
     public static TrendingDTO toTrendingDTO(Post p) {
