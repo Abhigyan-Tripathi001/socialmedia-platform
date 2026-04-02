@@ -1,27 +1,29 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.MessageDTO;
-import com.cg.socialmedia.services.MessageService;
+import com.cg.socialmedia.service.IMessageService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 @RestController
-@RequestMapping("/api/messages")
+@RequestMapping("/api")
 public class MessageController {
 
-    private final MessageService service;
+    private final IMessageService service;
 
-    public MessageController(MessageService service) {
+    public MessageController(IMessageService service) {
         this.service = service;
     }
 
-    @GetMapping("/sender/{senderId}")
-    public ResponseEntity<List<MessageDTO>> getMessages(@PathVariable int senderId) {
-        return ResponseEntity.ok(service.getMessagesBySender(senderId));
+    //  /users/{userId}/messages
+    @GetMapping("/users/{userId}/messages")
+    public ResponseEntity<List<MessageDTO>> getMessages(
+            @PathVariable Integer userId) {
+
+        return ResponseEntity.ok(
+                service.getUserMessages(userId)
+        );
     }
 }
-

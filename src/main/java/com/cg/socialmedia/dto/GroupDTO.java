@@ -2,28 +2,32 @@ package com.cg.socialmedia.dto;
 
 public class GroupDTO {
 
-    private int groupId;
+    private Integer groupID;
     private String groupName;
-    private int adminId;
-    private String adminUsername;
-    private String adminEmail;
 
-    public GroupDTO() {}
+    private Integer adminID;
+    private String adminName;
 
-    public GroupDTO(int groupId, String groupName, int adminId,String adminUsername, String adminEmail) {
-        this.groupId = groupId;
+    private Integer memberCount;
+    private String groupDescription;
+
+    public GroupDTO(Integer groupID, String groupName,
+                    Integer adminID, String adminName,
+                    Integer memberCount, String groupDescription) {
+        this.groupID = groupID;
         this.groupName = groupName;
-        this.adminId = adminId;
-        this.adminUsername = adminUsername;
-        this.adminEmail = adminEmail;
+        this.adminID = adminID;
+        this.adminName = adminName;
+        this.memberCount = memberCount;
+        this.groupDescription = groupDescription;
     }
 
-    public int getGroupId() {
-        return groupId;
+    public Integer getGroupID() {
+        return groupID;
     }
 
-    public void setGroupId(int groupId) {
-        this.groupId = groupId;
+    public void setGroupID(Integer groupID) {
+        this.groupID = groupID;
     }
 
     public String getGroupName() {
@@ -34,21 +38,39 @@ public class GroupDTO {
         this.groupName = groupName;
     }
 
-    public int getAdminId() {
-        return adminId;
+    public Integer getAdminID() {
+        return adminID;
     }
 
-    public void setAdminId(int adminId) {
-        this.adminId = adminId;
+    public void setAdminID(Integer adminID) {
+        this.adminID = adminID;
     }
 
-    public String getAdminUsername() {
-        return adminUsername;
+    public String getAdminName() {
+        return adminName;
     }
 
-    public String getAdminEmail() {
-        return adminEmail;
+    public void setAdminName(String adminName) {
+        this.adminName = adminName;
+    }
+
+    public Integer getMemberCount() {
+        return memberCount;
+    }
+
+    public void setMemberCount(Integer memberCount) {
+        this.memberCount = memberCount;
+    }
+
+    public String getGroupDescription() {
+        return groupDescription;
+    }
+
+    public void setGroupDescription(String groupDescription) {
+        this.groupDescription = groupDescription;
     }
 
 
+
+    // getters & setters
 }

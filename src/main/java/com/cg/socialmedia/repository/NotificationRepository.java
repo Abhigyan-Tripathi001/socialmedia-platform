@@ -6,9 +6,9 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-
 @Repository
 public interface NotificationRepository extends JpaRepository<Notification, Integer> {
-    List<Notification> findByUser_userId(int userId);
 
+    // /users/{userId}/notifications
+    List<Notification> findByUser_UserID(Integer userId);
 }

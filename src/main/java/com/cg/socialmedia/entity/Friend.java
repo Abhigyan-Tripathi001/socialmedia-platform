@@ -1,6 +1,5 @@
 package com.cg.socialmedia.entity;
 
-
 import jakarta.persistence.*;
 
 @Entity
@@ -8,36 +7,34 @@ import jakarta.persistence.*;
 public class Friend {
     @Id
     @Column(name = "friendshipID")
-    private int friendshipId;
+    private Integer friendshipID;
 
-    @Column(name = "status", nullable = false)
     private String status;
 
     @ManyToOne
-    @JoinColumn(name = "userID1", referencedColumnName = "userID")
+    @JoinColumn(name = "userID1")
     private User user1;
-
     @ManyToOne
-    @JoinColumn(name = "userID2", referencedColumnName = "userID")
+    @JoinColumn(name = "userID2")
     private User user2;
 
     public Friend() {
-
     }
 
-    public Friend(int friendshipId, User user1, User user2, String status) {
-        this.friendshipId = friendshipId;
+    public Friend(Integer friendshipID, String status, User user1, User user2) {
+        super();
+        this.friendshipID = friendshipID;
+        this.status = status;
         this.user1 = user1;
         this.user2 = user2;
-        this.status = status;
     }
 
-    public int getFriendshipId() {
-        return friendshipId;
+    public Integer getFriendshipID() {
+        return friendshipID;
     }
 
-    public void setFriendshipId(int friendshipId) {
-        this.friendshipId = friendshipId;
+    public void setFriendshipID(Integer friendshipID) {
+        this.friendshipID = friendshipID;
     }
 
     public String getStatus() {
@@ -64,4 +61,3 @@ public class Friend {
         this.user2 = user2;
     }
 }
-

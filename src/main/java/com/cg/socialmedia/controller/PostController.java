@@ -1,8 +1,7 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.PostDTO;
-import com.cg.socialmedia.services.PostService;
-
+import com.cg.socialmedia.service.IPostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -10,19 +9,29 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/posts")
+@RequestMapping("/api")
 public class PostController {
 
-    @Autowired
-    private PostService postService;
+    private final IPostService service;
 
-    @GetMapping
-    public ResponseEntity<List<PostDTO>> getAllPosts() {
-        return ResponseEntity.ok(postService.getAllPosts());
+    public PostController(IPostService service) {
+        this.service = service;
     }
-    
-    @GetMapping("/user/{userId}")
-    public ResponseEntity<List<PostDTO>> getPostsByUserId(@PathVariable int userId) {
-        return ResponseEntity.ok(postService.getPostsByUserId(userId));
+
+    //  /users/{userId}/posts
+    @GetMapping("/users/{userId}/posts")
+    public ResponseEntity<List<PostDTO>> getUserPosts(@PathVariable Integer userId) {
+        return ResponseEntity.ok(service.getUserPosts(userId));
     }
+
+    //  /users/{userId}/posts/{postId}
+    @GetMapping("/users/{userId}/posts/{postId}")
+    public ResponseEntity<PostDTO> getUserPost(
+            @PathVariable Integer userId,
+            @PathVariable Integer postId) {
+
+        return ResponseEntity.ok(service.getUserPostById(userId, postId));
+    }
+
+   
 }

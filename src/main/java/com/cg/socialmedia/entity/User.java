@@ -1,57 +1,76 @@
 package com.cg.socialmedia.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import java.util.List;
 
-import jakarta.persistence.*;
-
 @Entity
-@Table(name = "users")
+@Table(
+		name = "users"
+)
 public class User {
-
-    @Id
-    @Column(name = "userID")
-    private int userId;
-
-	@Column(name = "username")
+	@Id
+	@Column(
+			name = "userID"
+	)
+	private Integer userID;
 	private String username;
-
-	@Column(name = "email")
 	private String email;
-
-	@Column(name = "password")
 	private String password;
+	@Lob
+	@Column(
+			name = "profile_picture"
+	)
+	private byte[] profilePicture;
+	@OneToMany(
+			mappedBy = "user",
+			cascade = {CascadeType.ALL}
+	)
+	@JsonIgnore
+	private List<Post> posts;
+	@OneToMany(
+			mappedBy = "user",
+			cascade = {CascadeType.ALL}
+	)
+	@JsonIgnore
+	private List<Comment> comments;
+	@OneToMany(
+			mappedBy = "user",
+			cascade = {CascadeType.ALL}
+	)
+	@JsonIgnore
+	private List<Like> likes;
 
-	@Column(name = "profile_picture")
-    private byte[] profilePicture;
-    
-    //  Relationships
-    @OneToMany(mappedBy = "user")
-    private List<Post> posts;
-
-    @OneToMany(mappedBy = "user")
-    private List<Comment> comments;
-
-    // Constructors
-    public User() {}
-
-    public User(int userId, String username, String email, String password, byte[] profilePicture) {
-        this.userId = userId;
-        this.username = username;
-        this.email = email;
-        this.password = password;
-        this.profilePicture = profilePicture;
-    }
-
-	public int getUserId() {
-		return userId;
+	public User() {
 	}
 
-	public void setUserId(int userId) {
-		this.userId = userId;
+	public User(Integer userID, String username, String email, String password, byte[] profilePicture, List<Post> posts, List<Comment> comments, List<Like> likes) {
+		this.userID = userID;
+		this.username = username;
+		this.email = email;
+		this.password = password;
+		this.profilePicture = profilePicture;
+		this.posts = posts;
+		this.comments = comments;
+		this.likes = likes;
+	}
+
+	public Integer getUserID() {
+		return this.userID;
+	}
+
+	public void setUserID(Integer userID) {
+		this.userID = userID;
 	}
 
 	public String getUsername() {
-		return username;
+		return this.username;
 	}
 
 	public void setUsername(String username) {
@@ -59,7 +78,7 @@ public class User {
 	}
 
 	public String getEmail() {
-		return email;
+		return this.email;
 	}
 
 	public void setEmail(String email) {
@@ -67,7 +86,7 @@ public class User {
 	}
 
 	public String getPassword() {
-		return password;
+		return this.password;
 	}
 
 	public void setPassword(String password) {
@@ -75,14 +94,34 @@ public class User {
 	}
 
 	public byte[] getProfilePicture() {
-		return profilePicture;
+		return this.profilePicture;
 	}
 
 	public void setProfilePicture(byte[] profilePicture) {
 		this.profilePicture = profilePicture;
 	}
 
-    // Getters & Setters
-    
-    
+	public List<Post> getPosts() {
+		return this.posts;
+	}
+
+	public void setPosts(List<Post> posts) {
+		this.posts = posts;
+	}
+
+	public List<Comment> getComments() {
+		return this.comments;
+	}
+
+	public void setComments(List<Comment> comments) {
+		this.comments = comments;
+	}
+
+	public List<Like> getLikes() {
+		return this.likes;
+	}
+
+	public void setLikes(List<Like> likes) {
+		this.likes = likes;
+	}
 }

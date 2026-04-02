@@ -4,36 +4,33 @@ import java.time.LocalDateTime;
 
 public class NotificationDTO {
 
-    private int notificationId;
-    private int userId;
+    private Integer notificationID;
     private String content;
     private LocalDateTime timestamp;
-    private String username;
-    public NotificationDTO() {
-    }
 
-    public NotificationDTO(int notificationId, int userId, String username, String content, LocalDateTime timestamp) {
-        this.notificationId = notificationId;
-        this.userId = userId;
-        this.username = username;
+    private Integer userID;
+    private String username;
+
+
+    private Boolean isRead;
+
+    public NotificationDTO(Integer notificationID, String content, LocalDateTime timestamp,
+                           Integer userID, String username,
+                           Boolean isRead) {
+        this.notificationID = notificationID;
         this.content = content;
         this.timestamp = timestamp;
+        this.userID = userID;
+        this.username = username;
+        this.isRead = isRead;
     }
 
-    public int getNotificationId() {
-        return notificationId;
+    public Integer getNotificationID() {
+        return notificationID;
     }
 
-    public void setNotificationId(int notificationId) {
-        this.notificationId = notificationId;
-    }
-
-    public int getUserId() {
-        return userId;
-    }
-
-    public void setUserId(int userId) {
-        this.userId = userId;
+    public void setNotificationID(Integer notificationID) {
+        this.notificationID = notificationID;
     }
 
     public String getContent() {
@@ -51,7 +48,30 @@ public class NotificationDTO {
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
+
+    public Integer getUserID() {
+        return userID;
+    }
+
+    public void setUserID(Integer userID) {
+        this.userID = userID;
+    }
+
     public String getUsername() {
         return username;
     }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public Boolean getIsRead() {
+        return isRead;
+    }
+
+    public void setIsRead(Boolean isRead) {
+        this.isRead = isRead;
+    }
+
+
 }

@@ -9,45 +9,36 @@ import java.time.LocalDateTime;
 public class Notification {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "notificationID")
-    private int notificationId;
+    private Integer notificationID;
+
+    private String content;
+
+    private LocalDateTime timestamp;
+
 
     @ManyToOne
     @JoinColumn(name = "userID")
     private User user;
 
-    @Column(name = "content")
-    private String content;
-
-    @Column(name = "timestamp")
-    private LocalDateTime timestamp;
-
     public Notification() {
+
     }
 
-    public Notification(int notificationId, User user, String content, LocalDateTime timestamp) {
-        this.notificationId = notificationId;
-        this.user = user;
+    public Notification(Integer notificationID, String content, LocalDateTime timestamp, User user) {
+        super();
+        this.notificationID = notificationID;
         this.content = content;
         this.timestamp = timestamp;
-    }
-
-
-    public int getNotificationId() {
-        return notificationId;
-    }
-
-    public void setNotificationId(int notificationId) {
-        this.notificationId = notificationId;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
         this.user = user;
+    }
+
+    public Integer getNotificationID() {
+        return notificationID;
+    }
+
+    public void setNotificationID(Integer notificationID) {
+        this.notificationID = notificationID;
     }
 
     public String getContent() {
@@ -65,4 +56,15 @@ public class Notification {
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+
+
 }

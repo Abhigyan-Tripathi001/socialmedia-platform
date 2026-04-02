@@ -9,9 +9,10 @@ import java.time.LocalDateTime;
 public class Like {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "likeID")
-    private int likeId;
+    private Integer likeID;
+
+    private LocalDateTime timestamp;
 
     @ManyToOne
     @JoinColumn(name = "postID")
@@ -21,25 +22,32 @@ public class Like {
     @JoinColumn(name = "userID")
     private User user;
 
-    @Column(name = "timestamp")
-    private LocalDateTime timestamp;
-
     public Like() {
+        // TODO Auto-generated constructor stub
     }
 
-    public Like(int likeId, Post post, User user, LocalDateTime timestamp) {
-        this.likeId = likeId;
+    public Like(Integer likeID, LocalDateTime timestamp, Post post, User user) {
+        super();
+        this.likeID = likeID;
+        this.timestamp = timestamp;
         this.post = post;
         this.user = user;
+    }
+
+    public Integer getLikeID() {
+        return likeID;
+    }
+
+    public void setLikeID(Integer likeID) {
+        this.likeID = likeID;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
-    }
-
-    public int getLikeId() {
-        return likeId;
-    }
-
-    public void setLikeId(int likeId) {
-        this.likeId = likeId;
     }
 
     public Post getPost() {
@@ -58,11 +66,6 @@ public class Like {
         this.user = user;
     }
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
 
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
+
 }

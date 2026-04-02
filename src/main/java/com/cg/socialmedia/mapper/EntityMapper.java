@@ -1,67 +1,93 @@
 package com.cg.socialmedia.mapper;
 
 import com.cg.socialmedia.dto.*;
-import com.cg.socialmedia.entity.GroupEntity;
-import com.cg.socialmedia.dto.GroupDTO;
-import com.cg.socialmedia.dto.NotificationDTO;
-import com.cg.socialmedia.dto.PostDTO;
-import com.cg.socialmedia.entity.GroupEntity;
-import com.cg.socialmedia.entity.Notification;
-import com.cg.socialmedia.entity.Post;
-import com.cg.socialmedia.entity.Message;
-import com.cg.socialmedia.entity.Friend;
-import com.cg.socialmedia.entity.Post;
-import com.cg.socialmedia.dto.MessageDTO;
-import com.cg.socialmedia.entity.Message;
-import com.cg.socialmedia.dto.FriendDTO;
-import com.cg.socialmedia.entity.Friend;
+import com.cg.socialmedia.entity.*;
 
 public class EntityMapper {
 
-	public static PostDTO toPostDTO(Post post) {
-	    if (post == null) return null;
+    public static UserDTO toUserDTO(User u) {
+        return new UserDTO(u.getUserID(), u.getUsername(), u.getEmail(), u.getPosts() != null ? u.getPosts().size() : 0, u.getPosts() != null ? u.getPosts().size() : 0);
+    }
 
-	    return new PostDTO(
-	            post.getPostId(),
-	            post.getContent(),
-	            post.getTimestamp(),
-	            post.getUser().getUserId(),
-	            post.getUser().getUsername(),
-	            post.getUser().getEmail()
-	    );
-	}
 
-    public static NotificationDTO toNotificationDTO(Notification n) {
-        if(n==null) return null;
-        return new NotificationDTO(
-                n.getNotificationId(),
-                n.getUser().getUserId(),
-                n.getUser().getUsername(),
-                n.getContent(),
-                n.getTimestamp()
+    public static PostDTO toPostDTO(Post p) {
+        return new PostDTO(
+                p.getPostID(),
+                p.getContent(),
+                p.getTimestamp(),
+                p.getUser().getUserID(),
+                p.getUser().getUsername(),
+                p.getLikes() != null ? p.getLikes().size() : 0,
+                p.getComments() != null ? p.getComments().size() : 0
         );
     }
-    // MESSAGE
-    public static MessageDTO toMessageDTO(Message m) {
-        return new MessageDTO(m.getMessageId(), m.getSenderId(), m.getReceiverId(), m.getMessageText(), m.getTimestamp());
+
+    public static CommentDTO toCommentDTO(Comment c) {
+        return new CommentDTO(
+                c.getCommentID(),
+                c.getCommentText(),
+                c.getTimestamp(),
+                c.getUser().getUserID(),
+                c.getUser().getUsername(),
+                c.getPost().getPostID(),
+                0
+        );
     }
 
-    public static FriendDTO toFriendDTO(Friend friend, int userId) {
-        if (friend == null) return null;
-        if (friend.getUser1().getUserId() == userId) {
-            return new FriendDTO(friend.getUser2().getUserId(), friend.getUser2().getUsername(), friend.getStatus());
-        } else {
-            return new FriendDTO(friend.getUser1().getUserId(), friend.getUser1().getUsername(), friend.getStatus());
-        }
+    public static LikeDTO toLikeDTO(Like l) {
+        return new LikeDTO(
+                l.getLikeID(),
+                l.getTimestamp(),
+                l.getUser().getUserID(),
+                l.getUser().getUsername(),
+                l.getPost().getPostID(),
+                l.getUser().getEmail() // extra field
+        );
     }
 
-    public static GroupDTO toGroupDTO(GroupEntity g) {
-        if (g == null) return null;
-        return new GroupDTO(g.getGroupId(),
+    public static GroupDTO toGroupDTO(Group g) {
+        return new GroupDTO(
+                g.getGroupID(),
                 g.getGroupName(),
-                g.getAdminId(),
-                g.getAdmin() != null ? g.getAdmin().getUsername() : null,
-                g.getAdmin() != null ? g.getAdmin().getEmail() : null
+                g.getAdmin().getUserID(),
+                g.getAdmin().getUsername(),
+                0,              // memberCount (not in DB)
+                "N/A"           // groupDescription (not in DB)
+        );
+    }
+
+    public static NotificationDTO toNotificationDTO(Notification n) {
+        return new NotificationDTO(
+                n.getNotificationID(),
+                n.getContent(),
+                n.getTimestamp(),
+                n.getUser().getUserID(),
+                n.getUser().getUsername(),
+                false
+        );
+    }
+
+    public static FriendDTO toFriendDTO(Friend f) {
+        return new FriendDTO(
+                f.getFriendshipID(),
+                f.getStatus(),
+                f.getUser1().getUserID(),
+                f.getUser1().getUsername(),
+                f.getUser2().getUserID(),
+                f.getUser2().getUsername(),
+                "N/A"
+        );
+    }
+    public static MessageDTO toMessageDTO(Message m) {
+        return new MessageDTO(
+                m.getMessageID(),
+                m.getMessageText(),
+                m.getTimestamp(),
+                m.getSender().getUserID(),
+                m.getSender().getUsername(),
+                m.getReceiver().getUserID(),
+                m.getReceiver().getUsername(),
+                false
         );
     }
 
@@ -82,9 +108,24 @@ public class EntityMapper {
         return new FeedDTO(
                 post.getUser().getUsername(),
                 preview,
-                post.getTimestamp()
+                post.getTimestamp(),
+                post.getPostID()
         );
     }
+    public static TrendingDTO toTrendingDTO(Post p) {
+        return new TrendingDTO(
+                p.getPostID(),
+                p.getContent(),
+                p.getTimestamp(),
+                p.getUser().getUserID(),
+                p.getUser().getUsername(),
+                p.getUser().getEmail(),
+                p.getLikes() != null ? p.getLikes().size() : 0,
+                p.getComments() != null ? p.getComments().size() : 0
+        );
+    }
+
+
 }
 
 

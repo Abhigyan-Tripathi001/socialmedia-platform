@@ -14,11 +14,10 @@ public class TrendingDTO {
 
     private long likes;
     private long comments;
-    private long score;
 
     public TrendingDTO(int postId, String content, LocalDateTime timestamp,
-                           int userId, String username, String email,
-                           long likes, long comments) {
+                       int userId, String username, String email,
+                       long likes, long comments) {
         this.postId = postId;
         this.content = content;
         this.timestamp = timestamp;
@@ -27,7 +26,6 @@ public class TrendingDTO {
         this.email = email;
         this.likes = likes;
         this.comments = comments;
-        this.score = likes + comments;
     }
 
     public int getPostId() { return postId; }

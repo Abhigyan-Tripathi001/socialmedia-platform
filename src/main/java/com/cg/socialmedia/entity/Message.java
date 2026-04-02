@@ -1,6 +1,7 @@
 package com.cg.socialmedia.entity;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -9,56 +10,42 @@ public class Message {
 
     @Id
     @Column(name = "messageID")
-    private int messageId;
+    private Integer messageID;
 
-    @Column(name = "senderID")
-    private int senderId;
-
-    @Column(name = "receiverID")
-    private int receiverId;
-
-    @Column(name="message_text")
+    @Column(name = "message_text")
     private String messageText;
 
-    @Column(name="timestamp")
     private LocalDateTime timestamp;
 
-    // Constructors, Getters, Setters
+
+    @ManyToOne
+    @JoinColumn(name = "senderID")
+    private User sender;
+
+
+    @ManyToOne
+    @JoinColumn(name = "receiverID")
+    private User receiver;
+
     public Message() {
         // TODO Auto-generated constructor stub
     }
 
-    public Message(int messageId, int senderId, int receiverId, String messageText, LocalDateTime timestamp) {
+    public Message(Integer messageID, String messageText, LocalDateTime timestamp, User sender, User receiver) {
         super();
-        this.messageId = messageId;
-        this.senderId = senderId;
-        this.receiverId = receiverId;
+        this.messageID = messageID;
         this.messageText = messageText;
         this.timestamp = timestamp;
+        this.sender = sender;
+        this.receiver = receiver;
     }
 
-    public int getMessageId() {
-        return messageId;
+    public Integer getMessageID() {
+        return messageID;
     }
 
-    public void setMessageId(int messageId) {
-        this.messageId = messageId;
-    }
-
-    public int getSenderId() {
-        return senderId;
-    }
-
-    public void setSenderId(int senderId) {
-        this.senderId = senderId;
-    }
-
-    public int getReceiverId() {
-        return receiverId;
-    }
-
-    public void setReceiverId(int receiverId) {
-        this.receiverId = receiverId;
+    public void setMessageID(Integer messageID) {
+        this.messageID = messageID;
     }
 
     public String getMessageText() {
@@ -76,5 +63,24 @@ public class Message {
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
+
+    public User getSender() {
+        return sender;
+    }
+
+    public void setSender(User sender) {
+        this.sender = sender;
+    }
+
+    public User getReceiver() {
+        return receiver;
+    }
+
+    public void setReceiver(User receiver) {
+        this.receiver = receiver;
+    }
+
+
+
 
 }

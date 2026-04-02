@@ -1,32 +1,29 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.GroupDTO;
-import com.cg.socialmedia.services.GroupService;
+import com.cg.socialmedia.service.IGroupService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api")
 public class GroupController {
 
-    private final GroupService groupService;
+    private final IGroupService service;
 
-    public GroupController(GroupService groupService) {
-        this.groupService = groupService;
+    public GroupController(IGroupService service) {
+        this.service = service;
     }
 
-    @GetMapping("/{userId}/groups")
-    public ResponseEntity<?> getGroupsByUser(@PathVariable int userId) {
+    //  /users/{userId}/groups
+    @GetMapping("/users/{userId}/groups")
+    public ResponseEntity<List<GroupDTO>> getGroups(
+            @PathVariable Integer userId) {
 
-        List<GroupDTO> groups = groupService.getGroupsByUser(userId);
-
-        if (groups.isEmpty()) {
-            return ResponseEntity.ok("No groups for this user");
-        }
-
-        return ResponseEntity.ok(groups);
+        return ResponseEntity.ok(
+                service.getUserGroups(userId)
+        );
     }
 }
