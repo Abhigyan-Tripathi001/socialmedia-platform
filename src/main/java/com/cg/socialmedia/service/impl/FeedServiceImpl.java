@@ -28,7 +28,7 @@ public class FeedServiceImpl implements IFeedService {
         ids.add(userId);
 
         List<Post> posts = postRepository
-                .findByUserUserIdInOrderByTimestampDesc(ids);
+                .findByUserUserIDInOrderByTimestampDesc(ids);
 
         return posts.stream()
                 .map(EntityMapper::toFeedDTO)

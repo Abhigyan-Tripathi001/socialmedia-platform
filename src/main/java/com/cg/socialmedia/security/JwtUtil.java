@@ -16,9 +16,10 @@ public class JwtUtil {
     private final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
 
     //  Generate Token
-    public String generateToken(String username) {
+    public String generateToken(String username, int userID) {
         return Jwts.builder()
                 .setSubject(username)
+                .claim("userId", userID)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1 hour
                 .signWith(key, SignatureAlgorithm.HS256)

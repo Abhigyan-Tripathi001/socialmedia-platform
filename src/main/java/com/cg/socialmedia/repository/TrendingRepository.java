@@ -15,10 +15,10 @@ public interface TrendingRepository extends JpaRepository<Post, Integer> {
 
     @Query("""
             SELECT new com.cg.socialmedia.dto.TrendingDTO(
-                p.postId,
+                p.postID,
                 p.content,
                 p.timestamp,
-                u.userId,
+                u.userID,
                 u.username,
                 u.email,
                 COUNT(DISTINCT l),
@@ -28,7 +28,7 @@ public interface TrendingRepository extends JpaRepository<Post, Integer> {
             JOIN p.user u
             LEFT JOIN p.likes l
             LEFT JOIN p.comments c
-            GROUP BY p.postId, u.userId, u.username, u.email, p.content, p.timestamp
+            GROUP BY p.postID, u.userID, u.username, u.email, p.content, p.timestamp
             ORDER BY (COUNT(DISTINCT l) + COUNT(DISTINCT c)) DESC
             """)
     Page<TrendingDTO> findTrendingPosts(Pageable pageable);

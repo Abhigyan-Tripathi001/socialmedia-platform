@@ -7,6 +7,8 @@ import com.cg.socialmedia.repository.UserRepository;
 import com.cg.socialmedia.security.JwtUtil;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -20,20 +22,37 @@ public class AuthController {
     }
 
     //  LOGIN API
-    @PostMapping("/login")
-    public String login(@RequestBody AuthRequest request) {
+//    @PostMapping("/login")
+//    public String login(@RequestBody AuthRequest request) {
+//
+//        //  Check user from DB
+//        User user = userRepository.findByUsername(request.getUsername())
+//                .orElseThrow(() ->
+//                        new UserNotFoundException("Invalid username"));
+//
+//        //  Check password
+//        if (!user.getPassword().equals(request.getPassword())) {
+//            throw new RuntimeException("Invalid password");
+//        }
+//
+//        //  Generate JWT Token
+//        return jwtUtil.generateToken(user.getUsername(), user.getUserID());
+//    }
 
-        //  Check user from DB
+    @PostMapping("/login")
+    public Map<String, Object> login(@RequestBody AuthRequest request) {
+
         User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() ->
                         new UserNotFoundException("Invalid username"));
 
-        //  Check password
         if (!user.getPassword().equals(request.getPassword())) {
             throw new RuntimeException("Invalid password");
         }
 
-        //  Generate JWT Token
-        return jwtUtil.generateToken(user.getUsername());
+        return Map.of(
+                "token", jwtUtil.generateToken(user.getUsername(), user.getUserID()),
+                "userId", user.getUserID()
+        );
     }
 }

@@ -6,7 +6,7 @@ public class FeedDTO {
         private String username;
         private String contentPreview;
         private LocalDateTime timestamp;
-        private int postID;
+        private final int postID;
     public FeedDTO(String username, String contentPreview, LocalDateTime timestamp, int postID) {
         this.username = username;
         this.contentPreview = contentPreview;

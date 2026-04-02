@@ -16,6 +16,6 @@ public interface PostRepository extends JpaRepository<Post, Integer> {
     // /users/{userId}/posts/{postId}
     Post findByPostIDAndUser_UserID(Integer postId, Integer userId);
 
-    List<Post> findByUserUserIdInOrderByTimestampDesc(List<Integer> userIds);
+    List<Post> findByUserUserIDInOrderByTimestampDesc(List<Integer> userIds);
     
 }

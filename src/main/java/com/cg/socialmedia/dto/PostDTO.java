@@ -1,10 +1,14 @@
 package com.cg.socialmedia.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDateTime;
 
 public class PostDTO {
 
-    private Integer postID;
+
+	@JsonProperty("postId")
+	private Integer postID;
     private String content;
     private LocalDateTime timestamp;
 
