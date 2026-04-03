@@ -1,7 +1,7 @@
 package com.cg.socialmedia.controller;
 
 import com.cg.socialmedia.dto.TrendingDTO;
-import com.cg.socialmedia.service.TrendingService;
+import com.cg.socialmedia.service.ITrendingService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -23,17 +23,20 @@ import org.springframework.data.web.PageableDefault;
 public class TrendingController {
 
     @Autowired
-    private TrendingService trendingService;
+    private ITrendingService trendingService;
 
     @GetMapping
-    public ResponseEntity<Map<String, Object>> getTrendingByTopics() {
-        return ResponseEntity.ok(trendingService.getTrendingByTopics());
+    public ResponseEntity<Map<String, Long>> getTrendingCounts() {
+        return ResponseEntity.ok(trendingService.getTrendingCounts());
     }
 
     @GetMapping("/{topic}")
-    public ResponseEntity<Page<TrendingDTO>> getTrendingByTopic(
+    public ResponseEntity<Page<TrendingDTO>> getPostsByTopic(
             @PathVariable String topic,
-            @PageableDefault(size = 10) Pageable pageable) {
-        return ResponseEntity.ok(trendingService.getPostsByTopic(topic, pageable));
+            @PageableDefault(size = 5) Pageable pageable) {
+
+        return ResponseEntity.ok(
+                trendingService.getPostsByTopic(topic, pageable)
+        );
     }
 }

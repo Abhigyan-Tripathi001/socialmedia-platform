@@ -74,8 +74,7 @@ public class EntityMapper {
                 f.getUser1().getUserID(),
                 f.getUser1().getUsername(),
                 f.getUser2().getUserID(),
-                f.getUser2().getUsername(),
-                "N/A"
+                f.getUser2().getUsername()
         );
     }
     public static MessageDTO toMessageDTO(Message m) {

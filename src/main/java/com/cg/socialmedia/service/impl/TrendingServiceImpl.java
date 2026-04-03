@@ -2,7 +2,7 @@ package com.cg.socialmedia.service.impl;
 
 import com.cg.socialmedia.dto.TrendingDTO;
 import com.cg.socialmedia.repository.TrendingRepository;
-import com.cg.socialmedia.service.TrendingService;
+import com.cg.socialmedia.service.ITrendingService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,26 +15,24 @@ import java.util.HashMap;
 import java.util.List;
 
 @Service
-public class TrendingServiceImpl implements TrendingService {
+public class TrendingServiceImpl implements ITrendingService {
 
     @Autowired
     private TrendingRepository trendingRepository;
 
+    private static final List<String> TOPICS =
+            List.of("coding", "travel", "tech", "adventure");
+
     @Override
-    public Map<String, Object> getTrendingByTopics() {
-        String[] topics = {"coding", "travel", "fitness", "tech"};
-        Map<String, Object> result = new HashMap<>();
+    public Map<String, Long> getTrendingCounts() {
 
-        for (String topic : topics) {
-            long total = trendingRepository.countByKeyword(topic);
-            List<TrendingDTO> posts = trendingRepository.findTrendingByKeyword(topic, PageRequest.of(0, 10))
-                    .getContent();
+        Map<String, Long> result = new HashMap<>();
 
-            Map<String, Object> topicInfo = new HashMap<>();
-            topicInfo.put("total", total);
-            topicInfo.put("posts", posts);
-            result.put(topic, topicInfo);
+        for (String topic : TOPICS) {
+            long count = trendingRepository.countByKeyword(topic);
+            result.put(topic, count);
         }
+
         return result;
     }
 
