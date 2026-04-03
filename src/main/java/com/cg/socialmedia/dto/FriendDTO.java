@@ -11,19 +11,16 @@ public class FriendDTO {
     private Integer user2ID;
     private String user2Name;
 
-    private String since; // friendship time
 
     public FriendDTO(Integer friendshipID, String status,
                      Integer user1ID, String user1Name,
-                     Integer user2ID, String user2Name,
-                     String since) {
+                     Integer user2ID, String user2Name) {
         this.friendshipID = friendshipID;
         this.status = status;
         this.user1ID = user1ID;
         this.user1Name = user1Name;
         this.user2ID = user2ID;
         this.user2Name = user2Name;
-        this.since = since;
     }
 
     public Integer getFriendshipID() {
@@ -73,13 +70,4 @@ public class FriendDTO {
     public void setUser2Name(String user2Name) {
         this.user2Name = user2Name;
     }
-
-    public String getSince() {
-        return since;
-    }
-
-    public void setSince(String since) {
-        this.since = since;
-    }
-
 }
