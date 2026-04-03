@@ -32,7 +32,7 @@ public class FriendServiceImpl implements IFriendService {
         }
 
         return friends.stream()
-                .map(EntityMapper::toFriendDTO)
+                .map(f -> EntityMapper.toFriendDTO(f, userId))
                 .toList();
     }
 }

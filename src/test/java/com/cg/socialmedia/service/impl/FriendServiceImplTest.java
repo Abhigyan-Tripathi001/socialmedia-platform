@@ -85,10 +85,10 @@ class FriendServiceImplTest {
         List<FriendDTO> friends = friendService.getUserFriends(1);
 
         boolean foundUser2 = friends.stream()
-                .anyMatch(f -> f.getUser2Name().equals("User2"));
+                .anyMatch(f -> f.getUsername().equals("User2"));
 
         boolean foundUser3 = friends.stream()
-                .anyMatch(f -> f.getUser1Name().equals("User3"));
+                .anyMatch(f -> f.getUsername().equals("User3"));
 
         assertTrue(foundUser2);
         assertTrue(foundUser3);
