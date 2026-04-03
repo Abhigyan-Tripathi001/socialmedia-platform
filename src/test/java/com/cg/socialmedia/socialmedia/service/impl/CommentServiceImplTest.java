@@ -1,4 +1,4 @@
-package com.cg.socialmedia.service.impl;
+package com.cg.socialmedia.socialmedia.service.impl;
 
 import com.cg.socialmedia.dto.CommentDTO;
 import com.cg.socialmedia.entity.Comment;
