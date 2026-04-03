@@ -5,22 +5,16 @@ public class FriendDTO {
     private Integer friendshipID;
     private String status;
 
-    private Integer user1ID;
-    private String user1Name;
-
-    private Integer user2ID;
-    private String user2Name;
+    private Integer userID;
+    private String username;
 
 
     public FriendDTO(Integer friendshipID, String status,
-                     Integer user1ID, String user1Name,
-                     Integer user2ID, String user2Name) {
+                     Integer userID, String username) {
         this.friendshipID = friendshipID;
         this.status = status;
-        this.user1ID = user1ID;
-        this.user1Name = user1Name;
-        this.user2ID = user2ID;
-        this.user2Name = user2Name;
+        this.userID = userID;
+        this.username = username;
     }
 
     public Integer getFriendshipID() {
@@ -39,35 +33,19 @@ public class FriendDTO {
         this.status = status;
     }
 
-    public Integer getUser1ID() {
-        return user1ID;
+    public Integer getUserID() {
+        return userID;
     }
 
-    public void setUser1ID(Integer user1id) {
-        user1ID = user1id;
+    public void setUserID(Integer userID) {
+        this.userID = userID;
     }
 
-    public String getUser1Name() {
-        return user1Name;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUser1Name(String user1Name) {
-        this.user1Name = user1Name;
+    public void setUsername(String username) {
+        this.username = username;
     }
-
-    public Integer getUser2ID() {
-        return user2ID;
-    }
-
-    public void setUser2ID(Integer user2id) {
-        user2ID = user2id;
-    }
-
-    public String getUser2Name() {
-        return user2Name;
-    }
-
-    public void setUser2Name(String user2Name) {
-        this.user2Name = user2Name;
-    }
-}
+}

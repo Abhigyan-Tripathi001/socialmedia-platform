@@ -67,14 +67,13 @@ public class EntityMapper {
         );
     }
 
-    public static FriendDTO toFriendDTO(Friend f) {
+    public static FriendDTO toFriendDTO(Friend f, Integer currentUserId) {
+        User friend = f.getUser1().getUserID().equals(currentUserId) ? f.getUser2() : f.getUser1();
         return new FriendDTO(
                 f.getFriendshipID(),
                 f.getStatus(),
-                f.getUser1().getUserID(),
-                f.getUser1().getUsername(),
-                f.getUser2().getUserID(),
-                f.getUser2().getUsername()
+                friend.getUserID(),
+                friend.getUsername()
         );
     }
     public static MessageDTO toMessageDTO(Message m) {

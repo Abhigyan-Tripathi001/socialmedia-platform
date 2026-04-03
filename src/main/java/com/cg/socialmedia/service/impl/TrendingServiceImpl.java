@@ -7,9 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import com.cg.socialmedia.mapper.EntityMapper;
-import org.springframework.data.domain.PageRequest;
+import com.cg.socialmedia.exception.TrendingNotFoundException;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
@@ -38,6 +36,16 @@ public class TrendingServiceImpl implements ITrendingService {
 
     @Override
     public Page<TrendingDTO> getPostsByTopic(String topic, Pageable pageable) {
-        return trendingRepository.findTrendingByKeyword(topic, pageable);
+        if (topic == null || !TOPICS.contains(topic.toLowerCase())) {
+            throw new TrendingNotFoundException("Invalid trending topic: " + topic);
+        }
+
+        Page<TrendingDTO> result = trendingRepository.findTrendingByKeyword(topic, pageable);
+
+        if (result.isEmpty()) {
+            throw new TrendingNotFoundException("No trending posts found for topic: " + topic);
+        }
+
+        return result;
     }
 }
