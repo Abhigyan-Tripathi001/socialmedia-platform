@@ -19,7 +19,7 @@ public class LikeServiceImpl implements ILikeService {
         this.likeRepository = likeRepository;
     }
 
-    // 🔥 /users/{userId}/posts/{postId}/likes
+    //  /users/{userId}/posts/{postId}/likes
     @Override
     public List<LikeDTO> getLikesOfPost(Integer userId, Integer postId) {
 
